@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO - Reservas Padel - EL TREBOL</title>
+<style>
+body{font-family:Arial;padding:15px;margin:0;background:#111;color:#333}
+.banner-demo{background:#ffc107;color:#000;text-align:center;padding:10px;border-radius:8px;font-weight:bold;font-size:14px;margin-bottom:15px}
+h1{text-align:center;color:white;text-shadow:2px 2px 4px black;background:rgba(0,0,0,0.6);padding:15px;border-radius:10px;font-size:22px}
+.cancha{background:white;padding:15px;margin:15px 0;border-radius:10px}
+input{padding:10px;margin:5px 0;width:92%;border:1px solid #ccc;border-radius:5px}
+.grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.hora-btn{padding:12px 5px;border-radius:8px;border:2px solid #ddd;font-weight:bold;font-size:13px;cursor:pointer}
+.hora-btn.libre{background:#d4edda;border-color:#28a745;color:#155724}
+.hora-btn.libre.seleccionado{background:#007bff;color:white;border-color:#007bff}
+.hora-btn.ocupado{background:#e0e0e0;color:#999;border-color:#bbb;text-decoration:line-through;cursor:not-allowed}
+.btn-reservar{background:#28a745;color:white;padding:12px;border:none;border-radius:5px;font-size:16px;width:100%;cursor:pointer}
+.leyenda{font-size:13px;color:#666}
+.mensaje-demo{background:#d4edda;padding:12px;border-radius:8px;text-align:center;font-weight:bold;display:none;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="banner-demo">⚠️ DEMO - VERSIÓN DE PRUEBA - Vista previa de funcionalidad</div>
+<h1>🍀 Reservas Padel - EL TREBOL 🍀</h1>
+
+<div class="cancha">
+<h3>Cancha 1 - Blindex Premium - $12.000 por hora</h3>
+<input type="text" placeholder="Tu Nombre (demo)" value="Juan Demo"><br>
+<input type="text" placeholder="Teléfono (demo)" value="11-0000-0000"><br>
+<input type="date" id="fecha" value="2026-12-05"><br>
+<p class="leyenda">Elegí tu horario como en el cine: <span style="color:#28a745">■ Libre</span> <span style="color:#999">■ Ocupado</span></p>
+<div class="grilla" id="grilla"></div>
+<button class="btn-reservar" onclick="reservarDemo()">Reservar esta cancha</button>
+<div class="mensaje-demo" id="mensaje">✅ Esto es una DEMO. En la versión completa acá se guardaría tu reserva.</div>
+</div>
+
+<div class="cancha">
+<h3>Cancha 2 - Blindex Clásica - $10.000 por hora</h3>
+<p style="color:#888;font-size:13px">En la versión completa acá aparecen las 3 canchas con sus horarios.</p>
+<div class="grilla">
+<button class="hora-btn libre">10:00</button>
+<button class="hora-btn ocupado" disabled>10:30 RESERVADO</button>
+<button class="hora-btn libre">11:00</button>
+<button class="hora-btn libre">11:30</button>
+</div>
+</div>
+
+<p style="text-align:center;color:white;font-size:12px">DEMO creada por Mariano Escalante - Guía de Lanús Este</p>
+
+<script>
+// DATOS DE MENTIRA SOLO PARA LA DEMO
+const horarios = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00"];
+// Estos son los ocupados de mentira para que se vea el gris
+const ocupadosDemo = ["10:00","11:30","18:00","20:30"];
+let seleccionado = "";
+
+function dibujar(){
+  const grilla = document.getElementById('grilla');
+  grilla.innerHTML = '';
+  horarios.forEach(hora => {
+    const ocupada = ocupadosDemo.includes(hora);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = ocupada ? hora + ' RESERVADO' : hora;
+    btn.className = 'hora-btn ' + (ocupada ? 'ocupado' : 'libre');
+    btn.disabled = ocupada;
+    if(!ocupada){
+      btn.onclick = () => {
+        document.querySelectorAll('#grilla .libre').forEach(b => b.classList.remove('seleccionado'));
+        btn.classList.add('seleccionado');
+        seleccionado = hora;
+      };
+    }
+    grilla.appendChild(btn);
+  });
+}
+function reservarDemo(){
+  if(!seleccionado){ alert('Elegí un horario libre primero'); return; }
+  document.getElementById('mensaje').style.display = 'block';
+}
+dibujar();
+</script>
+</body>
+</html>
