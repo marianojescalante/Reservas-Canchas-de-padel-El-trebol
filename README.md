@@ -25,7 +25,7 @@ El sistema completo es privado y solo se entrega al cliente que lo contrata.
 
 ### Probar la demo
 
-Abrí el archivo `index.html` para ver cómo se ve.
+https://marianojescalante.github.io/Reservas-Canchas-de-padel-El-trebol/
 
 ---
 Hecho por Guia de Lanus Este
